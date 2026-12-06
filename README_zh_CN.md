@@ -5,7 +5,7 @@
 让思源笔记同时成为统一播放器、网盘媒体浏览器、时间戳记录器与学习型媒体工作区。  
 支持本地媒体、BBLL、TTVV、OpenList、WebDAV、百度网盘、阿里云盘、夸克、115、123 网盘、OneDrive、S3 等多种来源。
 
-[![Version](https://img.shields.io/badge/version-2.4.0-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.4.1-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,26 @@
 ---
 
 ## 最新更新
+
+### v2.4.1 版本更新 (2026.12.06)
+
+#### 🐛 问题修复
+- 修复部分 B 站视频打开后完全播不了（控制台 `播放失败: NotSupportedError: Failed to load because no supported source was found.`）的问题：B 站会把部分音视频地址 302 跳转到 PCDN 节点，而思源插件私有代理在跟随跳转时会删掉 `Referer`，PCDN 节点缺少 B 站来源头直接回 403，dash.js 取不到音频初始化分片，整个 MediaSource 随之失败。内核现在在生成 MPD 之前先把跳转解析成最终地址（10 分钟缓存），代理不再需要跟随跳转。
+- 修复 B 站目录翻页「加载更多」永远不出现的问题：内核此前把 `hasMore` 挂在数组上，JSON 序列化会丢弃数组的自定义属性；目录接口改为返回 `{ items, hasMore }`，前端同时兼容新旧两种形状。
+- 修复首个清晰度缺少 AVC 轨时整个清晰度列表都没有默认档的问题，现在默认选中第一个真正可播放的档位。
+- 修复直播地址与 `durl` 兜底地址未做跳转解析、同样可能 403 的问题。
+
+#### 🔧 优化改进
+- B 站内核按职责重排：请求管线收敛为 `request → fetchText / fetchJson / fetchBytes` 一套，WBI 与 TV 登录签名共用同一个排序签名函数，路由层复用 `server/common` 里的请求解析工具；`src/kernel/internal/bilibili` 12 个文件净减约 8% 代码（`playback.js` 410 → 300 行）。
+- 生成的 MPD 每条轨只保留已解析的那一个 `<BaseURL>`（dash.js 只读首个，其余备用地址未解析且必然 403），单份清单从约 6.3 KB 降到 2.6 KB。
+- MPD 缓存从 2 分钟延长到 30 分钟，切档、回看不再因清单过期而报「找不到可用媒体源」。
+- 分集与详情接口复用路径解析阶段已经取到的视频信息，少一次 `view` 请求（实测约 140 ms）。
+- 弹幕缓存增加容量上限，长会话不再无限增长。
+- 移除死代码与重复实现：未使用的 `fetchVideoShot` 与 `videoShot`、5 个从未调用的 API 地址、CDN 排序启发式、前端重复的路径解析器、登录里重复的签名拼接、收藏操作里重复的表单提交。
+
+#### 📖 使用说明
+- 本次为纯修复与内部重构，界面与操作没有任何变化，升级后照常播放即可，无需重新登录 B 站。
+- 若升级后仍提示播放失败，先在插件设置里重新检测 B 站连接再重试；仍失败请附上控制台完整报错。
 
 ### v2.4.0 版本更新 (2026.11.26)
 
@@ -550,7 +570,7 @@
 | 功能模块 | 子功能 | 说明 |
 |---------|--------|------|
 | 播放来源 | 本地媒体 | 支持本地视频、音频、图片、PDF、URL 媒体导入、浏览、播放与预览 |
-|  | BBLL | 支持视频、分P、合集、收藏夹、历史记录、详情字段与分集侧栏 |
+|  | BBLL | 支持视频、分P、合集、收藏夹、历史记录、详情字段与分集侧栏；被 B 站跳转到 PCDN 节点的播放地址会预先解析为直连地址，播放不再依赖代理跟随跳转 |
 |  | TTVV | 支持源浏览、详情解析、剧集切换与播放 |
 |  | 云盘来源 | 支持百度网盘、阿里云盘、夸克 TV / UC / Open、115、123、OneDrive、OpenList、WebDAV、S3 |
 |  | 图片与非视频媒体 | 支持图片查看、音频封面、PDF 识别与多类型媒体统一入口 |

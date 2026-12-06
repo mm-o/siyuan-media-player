@@ -5,7 +5,7 @@
 Turn SiYuan Note into a unified player, cloud-drive media browser, timestamp recorder, and study-oriented media workspace.  
 Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive, Quark, 115, 123 Pan, OneDrive, S3, and more.
 
-[![Version](https://img.shields.io/badge/version-2.4.0-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.4.1-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,26 @@ Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive,
 ---
 
 ## Latest Update
+
+### v2.4.1 Release Notes (2026.12.06)
+
+#### 🐛 Bug Fixes
+- Fixed Bilibili videos that refused to start at all (`播放失败: NotSupportedError: Failed to load because no supported source was found.` in the console). Bilibili answers some media URLs with a 302 to a PCDN node, and SiYuan's private plugin proxy drops `Referer` on every redirect hop; without a Bilibili referer the PCDN node answers 403, dash.js never gets the audio initialization segment, and the whole MediaSource fails. The kernel now resolves the hop to its final address before building the MPD (10-minute cache), so the proxy never has to follow a redirect.
+- Fixed “Load more” never appearing when paging Bilibili directories: the kernel used to attach `hasMore` to an array, and JSON serialization drops custom properties on arrays. The directory endpoint now returns `{ items, hasMore }` and the client accepts both shapes.
+- Fixed the quality list ending up with no default entry when the first quality has no AVC track; the first genuinely playable quality is selected now.
+- Fixed live-stream URLs and the `durl` fallback skipping redirect resolution, which could also answer 403.
+
+#### 🔧 Improvements
+- The Bilibili kernel is regrouped by responsibility: one request pipeline (`request → fetchText / fetchJson / fetchBytes`), one shared sorted-query signature for WBI and TV login, and routing that reuses the `server/common` request helpers. The 12 files under `src/kernel/internal/bilibili` are about 8% shorter (`playback.js` 410 → 300 lines).
+- Each generated MPD track now carries only its resolved `<BaseURL>` (dash.js only reads the first one, and unresolved backups are guaranteed 403s), shrinking a manifest from ~6.3 KB to 2.6 KB.
+- The MPD cache lives for 30 minutes instead of 2, so switching quality or replaying no longer hits an expired manifest and “no supported source”.
+- Episode and media endpoints reuse the video info already fetched during path resolution, removing one `view` request (~140 ms measured).
+- The danmaku cache is bounded, so long sessions no longer grow it forever.
+- Removed dead code and duplication: the unused `fetchVideoShot` / `videoShot`, five never-called API endpoints, the CDN sorting heuristics, the duplicated path parser on the client side, the duplicated login signature builder, and the duplicated favorite form post.
+
+#### 📖 Usage
+- This release is fixes and internal refactoring only — nothing in the UI or workflow changes, and no Bilibili re-login is needed.
+- If playback still fails after upgrading, re-run the Bilibili connection check in the plugin settings and try again; attach the full console error if it persists.
 
 ### v2.4.0 Release Notes (2026.11.26)
 
@@ -518,7 +538,7 @@ Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive,
 | Module | Feature | Description |
 |--------|---------|-------------|
 | Playback sources | Local media | Import, browse, play, and preview local video, audio, image, PDF, and URL-based media |
-|  | BBLL | Supports videos, multi-part items, collections, favorites, history, detail fields, and episode side panels |
+|  | BBLL | Supports videos, multi-part items, collections, favorites, history, detail fields, and episode side panels; media URLs that Bilibili redirects to a PCDN node are resolved up front, so playback no longer depends on the proxy following a redirect |
 |  | TTVV | Supports source browsing, detail parsing, episode switching, and playback |
 |  | Cloud drives | Supports Baidu Netdisk, Aliyun Drive, Quark TV / UC / Open, 115, 123 Pan, OneDrive, OpenList, WebDAV, and S3 |
 |  | Images and non-video media | Unified entry for images, audio covers, PDFs, and mixed media types |
