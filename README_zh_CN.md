@@ -5,7 +5,7 @@
 让思源笔记同时成为统一播放器、网盘媒体浏览器、时间戳记录器与学习型媒体工作区。  
 支持本地媒体、BBLL、TTVV、OpenList、WebDAV、百度网盘、阿里云盘、夸克、115、123 网盘、OneDrive、S3 等多种来源。
 
-[![Version](https://img.shields.io/badge/version-2.4.1-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.4.5-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,23 @@
 ---
 
 ## 最新更新
+
+### v2.4.5 版本更新 (2026.12.15)
+
+#### ⚡ 后台小窗与画中画彻底统一
+- **原生画中画小窗合一**（[#184](https://github.com/mm-o/siyuan-media-player/issues/184)）：播放器控制栏「画中画」、底部状态栏「小窗」与右键/命令面板「后台播放」三条入口统一为 ArtPlayer 原生可拖拽悬浮小窗（`art.mini`），不再出现两套割裂的窗口形态。
+- **单实例无缝切换**：前台页签与悬浮小窗共用同一播放器实例，切换时仅搬移 DOM，`<video>` 始终存活，不再重建实例、重新解析地址或重复拉流；移除旧迷你播放器组件与状态栏轮询，改为事件驱动更新。
+- **小窗交互升级**：悬浮窗支持拖拽、位置记忆与防越界，悬停提供顶部「标题 / 收起 / 展开 / 关闭」、中央「上一曲 / 播放暂停 / 下一曲」、底部可拖拽进度条与「时间 / -10s / +10s / 静音」，均使用 ArtPlayer 原生提示气泡。
+
+#### ✨ 播放模式与播放策略原生化
+- **播放模式统一**（[#183](https://github.com/mm-o/siyuan-media-player/issues/183)）：整合为「列表循环 / 单曲循环 / 随机播放 / 播完停止」并内置到播放器设置面板（默认列表循环，旧版「列表循环 / 单项循环」开关自动迁移），支持列表首尾自动循环。
+- **实例级控件常驻**（[#93](https://github.com/mm-o/siyuan-media-player/issues/93)）：播放器设置面板新增「控件常驻」开关，非全屏下可保持控制栏与进度条常驻显示，不影响嵌入式媒体块。
+- **补齐设置项执行**：片段循环次数、片段循环后暂停、跳过片头、跳过片尾下沉至 ArtPlayer 底层精确执行。
+
+#### 🔧 优化改进与问题修复
+- 播放器内播放列表优先跟随当前媒体所在目录（已有显式分集/合集队列时跳过多余目录扫描），侧栏数据变化自动防抖刷新（[#182](https://github.com/mm-o/siyuan-media-player/issues/182)）。
+- ArtPlayer 底层内置 `ResizeObserver` 容器自适应、窗口捕获阶段拖拽释放防粘连、`customType` 自动清理钩子与无时长流媒体 `duration` 回退，大幅精简插件侧胶水代码。
+- 修复从后台小窗展开重复打开同媒体页签（[#184](https://github.com/mm-o/siyuan-media-player/issues/184)）、移动端（如 iOS）选文件夹无响应（自动降级为多选文件，[#93](https://github.com/mm-o/siyuan-media-player/issues/93)）及 `hasMore` 类型错误。
 
 ### v2.4.1 版本更新 (2026.12.06)
 

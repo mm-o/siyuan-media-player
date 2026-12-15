@@ -5,7 +5,7 @@
 Turn SiYuan Note into a unified player, cloud-drive media browser, timestamp recorder, and study-oriented media workspace.  
 Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive, Quark, 115, 123 Pan, OneDrive, S3, and more.
 
-[![Version](https://img.shields.io/badge/version-2.4.1-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.4.5-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,23 @@ Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive,
 ---
 
 ## Latest Update
+
+### v2.4.5 Release Notes (2026.12.15)
+
+#### ⚡ Unified Native Mini / Picture-in-Picture Window
+- **Single Unified Floating Window** ([#184](https://github.com/mm-o/siyuan-media-player/issues/184)): The player control bar “PIP” button, bottom status bar mini button, and context menu / command palette “Background Play” now all open the same draggable native ArtPlayer floating window (`art.mini`), eliminating the split between two different mini players.
+- **Zero-Reload Singleton Switching**: Foreground tabs and the floating mini window share one persistent player instance by moving DOM nodes instead of recreating the player—no re-resolving URLs or re-buffering. Removed the legacy `MiniPlayer` component and status-bar polling in favor of event-driven updates.
+- **Upgraded Mini Controls**: Draggable with persisted viewport-clamped position, featuring hover controls—top title + Minimize / Expand / Close, center Previous / Play-Pause / Next, and a draggable bottom progress bar with time, `-10s`, `+10s`, and Mute, all using native ArtPlayer tooltips.
+
+#### ✨ Native Play Modes & Playback Policies
+- **Unified Play Modes** ([#183](https://github.com/mm-o/siyuan-media-player/issues/183)): Consolidated into `List Loop / Single Loop / Shuffle / Stop After End` (defaulting to List Loop) directly inside the player settings panel (legacy `loopPlaylist` / `loopSingle` switches migrate automatically) with wrap-around playlist stepping.
+- **Instance-Scoped Pin Controls** ([#93](https://github.com/mm-o/siyuan-media-player/issues/93)): Added a “Pin Controls” toggle in the player settings panel to keep controls visible in non-fullscreen mode without affecting embedded media blocks.
+- **Completed Playback Settings**: Loop segment repeat count, pause after loop, skip opening, and skip ending are now executed natively inside ArtPlayer.
+
+#### 🔧 Improvements & Bug Fixes
+- In-player playlist now follows the current media’s folder (skipping redundant directory scans when an explicit episode/queue list exists) and auto-refreshes on sidebar data changes ([#182](https://github.com/mm-o/siyuan-media-player/issues/182)).
+- Moved container `ResizeObserver`, capture-phase drag release, `customType` cleanup hooks, and fallback `duration` handling into the ArtPlayer core, removing plugin-side patches and consolidating private global hooks.
+- Fixed duplicate player tabs when expanding from mini mode ([#184](https://github.com/mm-o/siyuan-media-player/issues/184)), iOS folder-pick fallback to multi-file selection ([#93](https://github.com/mm-o/siyuan-media-player/issues/93)), and the `hasMore` TypeScript error.
 
 ### v2.4.1 Release Notes (2026.12.06)
 
