@@ -5,7 +5,7 @@
 Turn SiYuan Note into a unified player, cloud-drive media browser, timestamp recorder, and study-oriented media workspace.  
 Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive, Quark, 115, 123 Pan, OneDrive, S3, and more.
 
-[![Version](https://img.shields.io/badge/version-2.4.5-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.5.0-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,42 @@ Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive,
 ---
 
 ## Latest Update
+
+### v2.5.0 Release Notes (2026.12.24)
+
+#### 🎨 Redesigned Media Hub, Sidebar & Unified Look
+- **Modern Media Hub & Multi-View Layouts**: Upgraded to an adaptive poster masonry wall with persisted Grid, List, and Detail views; unified the site navigation rail, icons, and collapsed styling.
+- **Persistent In-Page Episode Details**: Open series and collections directly inside the page with descriptions, source lines, and episode lists—watch in split view while switching episodes on the left; large collections in the sidebar now collapse into chunks for smooth browsing.
+- **Streamlined 4-Panel Sidebar**: Consolidated into Playlist, Assistant, Notes, and Settings using native SiYuan themes; rebuilt the Playlist into a compact, flat drill-down panel with unified previous/next playback queues across all views.
+- **Cohesive Status & Loading Animations**: Added unified vector animations for loading, empty, search, login, and error states, plus a compact inline loading badge for narrow sidebars.
+
+#### 🌐 Expanded Multi-Platform Playback
+- **Full YouTube Support**: Search, browse feeds, inspect details, load multilingual subtitles, and play in high quality.
+- **Faster Douyin Playback & Comments**: Direct accelerated playback with local stream relay, multi-quality switching, comments/replies browsing, and fixes for stray browser protocol prompts.
+- **Deep Hongguo Short-Drama Integration**: QR login, cloud history and favorites sync, official danmaku, deduplicated quality tiers, and automatic resume from watch history.
+- **Better Bilibili & Smart Link Import**: Improved stream route priority and single-episode URL import; paste share text or links from supported platforms to automatically fetch titles, covers, durations, and episode lists.
+- **Cleaned Up Legacy Sources**: Removed deprecated social short-video scrapers (Xiaohongshu, Kuaishou, Weibo, AcFun, Pixiv), legacy BiliBite, and torrent streaming to keep the core fast and reliable.
+
+#### 🎬 Rebuilt TVBox Media Center
+- **Built-In Config & Full-Format Parsing**: Configure subscriptions, multi-repo links, media APIs, and live TV lists in a native dialog synced across devices; supports internationalized domains, commented configs, hidden image payloads, encrypted subscriptions, and clearly reports playable counts while skipping Android-only sources.
+- **Native Multi-Protocol Support**: Supports standard media APIs, remote sources, common App-style and rule-based sources, plus grouped live TV channels.
+- **Poster Wall & Per-Site Controls**: Replaced nested folders with a clean site switcher bar, category filter pills, and a poster wall with batch enable/disable management and one-click right-click disabling.
+
+#### 🤖 AI Assistant, Subtitle Extraction & Note Workflow
+- **Integrated AI Summary in Assistant**: Replaced the legacy third-party summary service by directly reusing SiYuan's built-in AI settings—no duplicate API keys needed; streams timestamped summaries and exports to SiYuan notes in one click.
+- **Automatic Subtitle Extraction & Transcription**: Uses local FFmpeg on desktop to extract embedded soft subtitles first, or extract audio for speech-to-text transcription when no subtitles exist, with one-click environment checks in Settings.
+- **Unified Notes & Danmaku**: Standardized timestamp, loop segment, note, and AI summary titles to “Title - Episode”; upgraded sidebar danmaku and subtitles to smooth windowed rendering with danmaku track switching.
+
+#### 🔐 Membership & Site Extension Bundle
+- **Offline Multi-Device Verification**: Membership verification now works seamlessly over LAN and Docker, with WeChat Mini Program QR binding and automatic post-payment sync.
+- **On-Demand Site Extension Bundle**: Online site adapters are packaged as a separate extension bundle to keep the core plugin lightweight; import, update, remove, or toggle individual sites in Settings → Account.
+- **Unified Account Management**: Aligned the Account Center and Settings → Account views; Pro membership clearly focuses on SiPan cloud drives, private media servers, AI summaries, deep note workflows, and extension bundle support.
+
+#### 🛠️ Playback Engine, Multi-Window Storage & Stability
+- **Fixed Ghost Audio on Tab Close**: Closing a foreground player tab now immediately halts all media elements and decoders so audio never lingers in the background.
+- **Smoother Binge-Watching & Mini Window**: Added next-episode preloading/prewarming and persistent playback speed across episodes; isolated danmaku and subtitles on episode switches to prevent leftover overlays; refined floating mini-window aspect adaptation, corner resizing, geometry memory, and native PiP controls.
+- **Safer Multi-Window Storage**: Added cross-window locking, disk merge before saving settings/accounts/favorites, and automatic flush when hiding or closing the window.
+- **Streamlined Settings & Fixes**: Unified the 4-tab Settings layout, defaults, and copy; fixed the “Intercept Media Links” toggle and search result click handling.
 
 ### v2.4.5 Release Notes (2026.12.15)
 

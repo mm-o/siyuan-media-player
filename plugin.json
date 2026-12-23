@@ -2,7 +2,7 @@
   "name": "siyuan-media-player",
   "author": "mm-o",
   "url": "https://github.com/mm-o/siyuan-media-player",
-  "version": "2.4.5",
+  "version": "2.5.0",
   "minAppVersion": "3.8.3",
   "disabledInPublish": false,
   "kernels": [
@@ -15,8 +15,7 @@
     "ios",
     "android",
     "harmony",
-    "docker",
-    "darwin"
+    "docker"
   ],
   "frontends": [
     "desktop",
@@ -30,8 +29,8 @@
     "zh_CN": "思播-思源媒体播放器"
   },
   "description": {
-    "en_US": "Professional media player for SiYuan Note with multi-platform support, smart note integration, timestamp jumps, loop segments, and extensible script architecture",
-    "zh_CN": "专业的思源笔记媒体播放器插件，集成本地媒体、网盘、BBLL、TTVV、多窗口播放、时间戳、循环片段、媒体助手与可扩展架构。"
+    "en_US": "Professional media player for SiYuan Note with multi-platform support (Local, Cloud, Bilibili, YouTube, Douyin, Hongguo, TVBox), smart note integration, timestamp jumps, loop segments, and extensible architecture",
+    "zh_CN": "专业的思源笔记媒体播放器插件，集成本地媒体、思盘、B站、YouTube、抖音、红果短剧、TVBox、多窗口播放、时间戳、循环片段、媒体助手与可扩展架构。"
   },
   "readme": {
     "default": "README.md",
