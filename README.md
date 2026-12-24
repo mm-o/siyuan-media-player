@@ -5,7 +5,7 @@
 Turn SiYuan Note into a unified player, cloud-drive media browser, timestamp recorder, and study-oriented media workspace.  
 Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive, Quark, 115, 123 Pan, OneDrive, S3, and more.
 
-[![Version](https://img.shields.io/badge/version-2.5.0-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.5.1-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,17 @@ Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive,
 ---
 
 ## Latest Update
+
+### v2.5.1 Release Notes (2026.12.24)
+
+#### 📱 Complete Mobile Overhaul
+- **Direct Media Center & Player**: Opening SiMedia on mobile now launches a unified full-screen experience with one-tap switching between Media Center and Player—no nested desktop sidebar, with full safe-area support and system back-button handling.
+- **Bottom Mini-Bar & Clean Teardown**: Returning to notes or browsing the Media Center keeps playback alive in a compact bottom mini-bar (cover, title, play/pause, close); tapping close immediately stops and unloads the player with zero lingering audio.
+- **Streamlined Mobile Header & 2-Column Wall**: Collapsed desktop toolbar clutter into compact Search and More icons on the right of the site bar (search expands on demand and never crowds folder breadcrumbs); switched phone grids to a clean 2-column poster wall, kept touch detail actions visible, and made all dialogs responsive.
+
+#### 🐛 Bilibili Playback & Cover Fixes
+- **Fixed Bilibili Playback Failures**: Automatically supplies device fingerprints to avoid empty risk-control responses, fixes redirect stream ordering with multi-tier fallbacks, enables direct guest playback without logging in, and fixes extension proxying when SiYuan access auth is enabled.
+- **Fixed Missing Bilibili Covers on Mobile & HTTPS Browsers**: Applied no-referrer image loading across the Media Center, detail page, and mobile mini-bar so covers display reliably everywhere.
 
 ### v2.5.0 Release Notes (2026.12.24)
 
