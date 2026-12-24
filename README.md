@@ -5,7 +5,7 @@
 Turn SiYuan Note into a unified player, cloud-drive media browser, timestamp recorder, and study-oriented media workspace.  
 Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive, Quark, 115, 123 Pan, OneDrive, S3, and more.
 
-[![Version](https://img.shields.io/badge/version-2.5.2-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.5.3-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,27 @@ Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive,
 ---
 
 ## Latest Update
+
+### v2.5.3 Release Notes (2026.12.24)
+
+#### 🎬 TVBox Management & Speed Upgrades
+- **Unified Source Config & Site Management**: Merged TVBox source configuration and site toggles into a single dialog with keyword filtering, Select All / Disable All, and one-click saving.
+- **12-Way Parallel Site Availability Probe**: Added fast parallel site probing with per-site latency/item badges and one-click "Keep Working Only" to filter out dead or empty sites.
+- **Instant Load on Refresh & Restart**: Cached parsed TVBox site lists locally so refreshes and restarts skip re-downloading remote subscriptions; also automatically unwraps local proxy live URLs and prevents duplicate query parameters.
+- **Instant Active Tab Highlight**: Switching TVBox sites or categories now updates active highlights immediately before the feed finishes loading.
+
+#### 🎨 UI Polish & Status Consistency
+- **Unified Player Topbar Icons**: Standardized Screenshot, Timestamp, Loop Segment (new A-B range icon with active highlight), Media Notes, Playlist, and Quick Note buttons to matching 20px rounded-stroke icons with consistent press feedback.
+- **Redesigned Shift+Click Timestamp & Loop Panel**: Rebuilt as a frosted-glass floating card with Timestamp / Loop Segment tab switching, editable `MM:SS` inputs, quick nudge pills, a dual-handle visual A-B range slider, one-click "Use Current", and a dedicated global offset row.
+- **Cleaner Left Site Rail**: Removed the redundant login dot on the left rail and tightened rail width for balanced left/right spacing.
+- **Aligned Account Center Cards**: Unified the Membership card's site toggle bar and platform metric tiles to identical heights and aligned divider lines; updated YouTube's verified badge to primary color so it clearly contrasts with the warning badge when verification is needed.
+
+#### 🐛 Playback, History & Sync Fixes
+- **Fixed Blank Player Tab (Audio Only) When Switching Videos**: Fixed passing the `Tab` object instead of `tab.headElement` to SiYuan's `Wnd.switchTab`, which caused SiYuan to hide all tab panels with `fn__none`, and added stage mount/connection guards.
+- **One-Click View Mode Cycling**: Clicking the Media Center view icon now cycles directly through Grid → List → Detail and saves the preference without opening a dropdown menu.
+- **No Forced Pause on Loop Segment Capture**: Marking loop start/end points or opening the Shift+Click panel no longer pauses playback, seamlessly entering A-B loop playback.
+- **Fixed History Recording, 30-Item Cap & Real-Time Cross-View Sync**: Fixed played items not being recorded to history, capped history to the 30 most recent items, unified real-time sync across Media Center Tab, Sidebar, and in-player playlist, and added Clear History / Clear Favorites buttons and aligned context menus to the Media Center.
+- **Fixed Quick Note Popup Header Layout**: Restored `.smp-panel` scoping on the moved quick-note dialog header so the `+` button no longer renders oversized or stacks vertically.
 
 ### v2.5.2 Release Notes (2026.12.24)
 
