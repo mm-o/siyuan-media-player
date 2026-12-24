@@ -5,17 +5,34 @@
 Turn SiYuan Note into a unified player, cloud-drive media browser, timestamp recorder, and study-oriented media workspace.  
 Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive, Quark, 115, 123 Pan, OneDrive, S3, and more.
 
-[![Version](https://img.shields.io/badge/version-2.5.1-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.5.2-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
 **🌐 [Official Site](https://simedia.745201.xyz) · 💳 Use the WeChat Mini Program “思源插件助手” to purchase · 👥 [QQ Group](https://qm.qq.com/q/wpHDtsfxCw) · 📝 [Changelog](./更新日志.md)**
 
-**[Playback Integration API v1](https://github.com/mm-o/siyuan-media-player/blob/main/PLAYBACK_INTEGRATION_API_V1.md)**
+**[Playback Integration API v1](https://github.com/mm-o/siyuan-media-player/blob/main/docs/PLAYBACK_INTEGRATION_API_V1.md)**
 
 ---
 
 ## Latest Update
+
+### v2.5.2 Release Notes (2026.12.24)
+
+#### ⚡ Instant Startup & 33% Smaller Package
+- **Instant Plugin Startup**: Top bar and sidebar icons now mount immediately on launch while settings, membership checks, and extension sync run in the background—eliminating the ~10-second startup delay.
+- **~33% Smaller Package**: Replaced heavy audio metadata dependencies with a lightweight built-in tag/cover reader and optimized the preview image, reducing the package from 1.52 MB to 1.03 MB.
+
+#### 🔐 Login Flow, Account Center & Extension Architecture
+- **Faster, Reliable Douyin QR Login**: Fixed the issue where confirming on mobile triggered a false QR timeout without signing in; sped up QR generation and post-login sync.
+- **YouTube Browser Auth First & Direct Cookie Verify**: Made one-click browser authorization the primary YouTube sign-in option with mobile QR collapsed as a secondary toggle; replaced the broken embedded web verification window with direct browser cookie paste.
+- **Unified Login Loading Animation**: Replaced the loading indicator with a clean minimal spinner shown consistently across Bilibili, Douyin, Hongguo, and YouTube during QR generation, scan confirmation, and account sync.
+- **Aligned Account Center & Sidebar**: Replaced the redundant "Sync All" button in the Account Center with direct Extension Pack import/update controls, added the compact inline site toggle bar inside the Membership card with balanced card heights, and fixed the hidden Sign Out button for YouTube in the sidebar.
+- **Cleaner Extension Isolation**: Moved site-specific login specs, signing helpers, and web-verify rules into the encrypted extension bundle, keeping the main plugin completely neutral and easy to extend.
+
+#### 🐛 Link Interception & Favorite Deletion Fixes
+- **Fixed Bilibili Links Without Timestamps**: Clicking Bilibili video links in notes or web-shared links without timestamps now opens directly in the built-in player instead of jumping to an external browser.
+- **Fixed Deleting Legacy TVBox Favorites**: Resolved the deletion error on favorites and added fallback matching so legacy or broken favorites can always be removed cleanly.
 
 ### v2.5.1 Release Notes (2026.12.24)
 

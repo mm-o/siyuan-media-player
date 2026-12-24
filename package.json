@@ -1,6 +1,6 @@
 {
   "name": "siyuan-media-player",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "type": "module",
   "packageManager": "pnpm@9.14.4",
   "description": {
@@ -16,10 +16,7 @@
     "build:sites": "node --no-warnings ./scripts/build-sites.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.mjs",
-    "make-link": "node --no-warnings ./scripts/make_dev_link.js",
-    "make-link-win": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/elevate.ps1 -scriptPath ./scripts/make_dev_link.js",
     "update-version": "node --no-warnings ./scripts/update_version.js",
-    "make-install": "vite build && node --no-warnings ./scripts/make_install.js",
     "deploy-siyuan": "node --no-warnings ./scripts/utils.js --deploy-siyuan-plugin"
   },
   "minAppVersion": "3.8.3",
@@ -88,7 +85,6 @@
     "hls.js": "^1.5.17",
     "md5": "^2.3.0",
     "mpegts.js": "1.8.2",
-    "music-metadata-browser": "^2.5.10",
     "qrcode": "^1.5.4",
     "vue": "^3.3.8"
   }
