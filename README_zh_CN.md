@@ -5,7 +5,7 @@
 让思源笔记同时成为统一播放器、网盘媒体浏览器、时间戳记录器与学习型媒体工作区。  
 支持本地媒体、BBLL、TTVV、OpenList、WebDAV、百度网盘、阿里云盘、夸克、115、123 网盘、OneDrive、S3 等多种来源。
 
-[![Version](https://img.shields.io/badge/version-2.5.3-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.5.4-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,14 @@
 ---
 
 ## 最新更新
+
+### v2.5.4 版本更新 (2026.12.26)
+
+#### 🎮 播放器小窗、画中画与交互精简优化（[#187](https://github.com/mm-o/siyuan-media-player/issues/187)）
+- **标签页底部双直达入口**：将「小窗」与「系统画中画」拆分为两个独立按钮并默认并列显示，一键直达各自模式，无需先开小窗再切画中画；小窗右上角保持极简「收起 / 展开 / 关闭」。
+- **接管退出系统画中画**：监听系统画中画退出事件（`leavepictureinpicture`），点击系统窗口「返回标签页」时自动聚焦原播放标签页或重新打开播放器标签页，不再停留在隐藏态。
+- **小窗支持键盘快捷键**：小窗内无论焦点在空白处还是刚点击过控制按钮，均可直接使用 `Space / ← / → / ↑ / ↓` 控制播放、快进退与音量；在思源编辑器或输入框打字时不误触发。
+- **修复移出后控件不自动隐藏并去掉渐变遮罩**：重写播放器控制栏自动隐藏逻辑，鼠标移出播放器立即隐藏、悬停静止自动隐藏；彻底移除标签页与小窗顶底的整条渐变遮罩，保留清晰的图标与文字阴影，减少对画面的遮挡。
 
 ### v2.5.3 版本更新 (2026.12.24)
 

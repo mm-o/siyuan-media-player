@@ -5,7 +5,7 @@
 Turn SiYuan Note into a unified player, cloud-drive media browser, timestamp recorder, and study-oriented media workspace.  
 Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive, Quark, 115, 123 Pan, OneDrive, S3, and more.
 
-[![Version](https://img.shields.io/badge/version-2.5.3-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.5.4-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,14 @@ Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive,
 ---
 
 ## Latest Update
+
+### v2.5.4 Release Notes (2026.12.26)
+
+#### 🎮 Mini Player, Picture-in-Picture & Control Polish ([#187](https://github.com/mm-o/siyuan-media-player/issues/187))
+- **Direct Mini Player & System PiP Buttons**: Split Mini Player and native Picture-in-Picture into two dedicated default-visible toolbar buttons on the player tab, eliminating the extra detour through the mini popup; kept the mini popup header minimal with Minimize / Expand / Close.
+- **Return to Tab on PiP Exit**: Handled the native `leavepictureinpicture` event so clicking "Back to tab" in the system PiP window focuses or reopens the player tab instead of leaving it hidden.
+- **Keyboard Shortcuts in Mini Player**: Enabled `Space / ← / → / ↑ / ↓` shortcuts inside the mini popup (with automatic button blur after clicks) while preventing accidental triggers while typing in SiYuan editors or inputs.
+- **Fixed Control Auto-Hide & Removed Gradient Masks**: Rebuilt control auto-hide so controls immediately disappear when the pointer leaves the player; removed top/bottom gradient bars on both the tab player and mini popup while keeping crisp drop/text shadows for readability on bright video frames.
 
 ### v2.5.3 Release Notes (2026.12.24)
 
