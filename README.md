@@ -5,7 +5,7 @@
 Turn SiYuan Note into a unified player, cloud-drive media browser, timestamp recorder, and study-oriented media workspace.  
 Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive, Quark, 115, 123 Pan, OneDrive, S3, and more.
 
-[![Version](https://img.shields.io/badge/version-2.5.4-blue.svg)](https://github.com/mm-o/siyuan-media-player)
+[![Version](https://img.shields.io/badge/version-2.5.5-blue.svg)](https://github.com/mm-o/siyuan-media-player)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![SiYuan](https://img.shields.io/badge/SiYuan-3.0+-orange.svg)](https://github.com/siyuan-note/siyuan)
 
@@ -16,6 +16,14 @@ Supports local media, BBLL, TTVV, OpenList, WebDAV, Baidu Netdisk, Aliyun Drive,
 ---
 
 ## Latest Update
+
+### v2.5.5 Release Notes (2026.12.27)
+
+#### 🧹 One-Click Settings Reset & Storage Optimization
+- **One-Click Settings Reset**: Added a "Reset to Defaults" button to the top toolbar of the Settings panel (visible on Playback / Subtitles & Danmaku / Notes & AI tabs). After confirmation, all settings revert to defaults while automatically stripping legacy deprecated keys from `settings.json` and removing stale files/folders outside the active whitelist; Pro license, accounts, TVBox sources, media library, favorites, and play history remain untouched.
+- **Play-State Compaction & LRU Cap**: `play-state.json` keeps the latest 30 full history entries, compacts older progress-only entries down to minimal fields, filters out ineffective checkpoints (`< 5s` or finished `> 95%`), and caps progress-only entries at 200 via LRU; legacy files are automatically compacted once on startup.
+- **Reduced Disk Writes & Sync Overhead**: Persisted playback progress and duration in whole seconds, short-circuiting new entries under 5s and repeated updates within 2s to cut redundant disk I/O and SiYuan cloud sync traffic.
+- **Automatic Legacy Account Cleanup**: Automatically removes dead account records from deprecated platforms in `accounts.json` on startup without affecting active or extension-added platforms.
 
 ### v2.5.4 Release Notes (2026.12.26)
 
